@@ -1,0 +1,11 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: liteboard-backend
+  profiles:
+    # 本地私密配置（数据库密码、JWT 密钥）放到 application-local.yml，该文件已被 .gitignore 忽略
+    active: local
+
+# TODO(M1)：在这里补 spring.datasource 与 MyBatis(-Plus) 配置
