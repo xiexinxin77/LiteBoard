@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 继承 Spring Boot 2.7.x 的依赖版本管理（最后一个支持 Java 8 + javax.* 的大版本） -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.liteboard</groupId>
+    <artifactId>liteboard-backend</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>liteboard-backend</name>
+    <description>LiteBoard 轻量级任务看板 - 后端</description>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Web：Spring MVC + 内嵌 Tomcat -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 参数校验：javax.validation（Hibernate Validator 6.x） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            TODO(M1)：持久层依赖由你在 M1 决定后自己加：
+              - MySQL 驱动：com.mysql:mysql-connector-j（版本由 parent 管理）
+              - MyBatis-Plus（注意选 Spring Boot 2 对应的 starter）或原生 mybatis-spring-boot-starter 2.x
+            注意：一旦引入数据源相关依赖，application.yml 里必须配置 datasource，否则启动会失败。
+        -->
+
+        <!--
+            TODO(M2)：鉴权相关依赖：
+              - JWT 库（确认所选版本支持 Java 8）
+              - BCrypt：可以只引 spring-security-crypto，不必引整个 spring-boot-starter-security
+        -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
